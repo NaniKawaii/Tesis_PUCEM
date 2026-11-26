@@ -348,3 +348,14 @@ real entre enero y abril.
   centro de masa a < 3 cm del eje; la correa ya está en la montura de Nashla; Hailo). La
   Introducción pasa a ese título, con "edge computing" nombrado y el corrector ejecutado en la
   Pi, para que "Edge-AI" quede sustentado.
+- **2026-11-26 · Plate solving implementado y probado con ASTAP real.** Nashla pregunta cómo
+  seguir avanzando. Se escribe `telescopio/astrometria.py`: lectura del `.ini` de ASTAP,
+  línea de comandos con sus unidades (`-ra` en horas, `-spd` = Dec + 90, `-fov` = alto),
+  conversión RA/Dec J2000 ↔ az/alt aparentes con Skyfield (refracción con la presión y
+  temperatura del BMP280), error de apuntado con el convenio de `RegistroSeguimiento`, y un
+  comando de consola para probar fotos en la Pi. Se instala `astap-cli` 2024.01.04 (paquete de
+  Ubuntu) con la base W08 y se resuelven 5 fotos sintéticas dibujadas con el catálogo BSC5
+  (27° × 18°, 62"/px, pista errada en 3°): **5 de 5, centro con 1-18" de error, 0,03-0,04 s
+  con pista y 2,4 s a ciegas** en x86. El `.ini` real queda como prueba fija. 115 pruebas en
+  verde. `docs/15` reúne las tres pruebas de la semana sin montura: fotos con la Sony, ASTAP
+  en la Pi, y `gphoto2` con la Sony.
