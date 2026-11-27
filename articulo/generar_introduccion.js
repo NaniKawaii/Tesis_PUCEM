@@ -87,7 +87,9 @@ const doc = new Document({
   }],
 });
 
-Packer.toBuffer(doc).then((buf) => {
+module.exports = { TITULO, TITLE, INTRO, REFS };
+
+if (require.main === module) Packer.toBuffer(doc).then((buf) => {
   fs.writeFileSync(path.join(__dirname, "introduccion_v3.docx"), buf);
   const md = [`# ${TITULO}`, "", `*${TITLE}*`, "", AUTORES, "", "## 1. Introducción", "",
     ...INTRO.flatMap((p) => [p, ""]), "## Referencias", "", ...REFS.flatMap((r) => [r, ""])].join("\n");

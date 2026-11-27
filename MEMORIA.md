@@ -359,3 +359,13 @@ real entre enero y abril.
   con pista y 2,4 s a ciegas** en x86. El `.ini` real queda como prueba fija. 115 pruebas en
   verde. `docs/15` reúne las tres pruebas de la semana sin montura: fotos con la Sony, ASTAP
   en la Pi, y `gphoto2` con la Sony.
+- **2026-11-27 · Artículo v3 y resumen para el tutor.** Nashla descarta la versión completa de
+  la propuesta de Ricaurte (no comprará Pi 5 ni Hailo, no hay tiempo) y confirma su enfoque de
+  `docs/13`. Se le escribe al tutor un resumen de 2 páginas solo con ese enfoque
+  (`articulo/resumen_enfoque_tutor.docx`; el Hailo-8L queda como trabajo futuro). Para la
+  entrega de la Introducción pide el artículo completo con las demás secciones vacías:
+  `articulo/generar_articulo_v3.js` → `articulo_v3.docx` (11 páginas, formato Esprint): portada,
+  resumen y abstract pendientes, palabras clave, Introducción escrita, y Metodología,
+  Resultados, Discusión, Conclusiones, declaraciones y Referencias, cada una en su página con
+  sus subtítulos y una guía [[ ]] de lo que va. `generar_introduccion.js` exporta el texto para
+  que haya una sola fuente.
