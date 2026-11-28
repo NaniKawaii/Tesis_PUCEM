@@ -369,3 +369,15 @@ real entre enero y abril.
   Resultados, Discusión, Conclusiones, declaraciones y Referencias, cada una en su página con
   sus subtítulos y una guía [[ ]] de lo que va. `generar_introduccion.js` exporta el texto para
   que haya una sola fuente.
+- **2026-11-28 · Ricaurte envía su repositorio completo (`smart-telescope-pi5`, revisión del
+  27/11).** Novedades: (1) la propuesta Edge-AI es la misma de antes (solo cambia el formato de
+  las tablas), pero **ahora con autores: Nashla primera autora y Ricaurte segundo**; (2) un
+  **`Plan_Trabajo_Alumna.md` de 6 meses, del 1/12/2026 al 31/05/2027**, a 20 h/semana, con su
+  hardware (Pi 5 y 2 NEMA 17 "en posesión", USD 173 por comprar, o 243 con Hailo) y revista
+  IEEE TIM; (3) software (~715 líneas: plate solving con astrometry.net local, PID, motores,
+  MQTT, panel, app móvil, Docker, firmware Arduino); (4) datos y ANOVA **sintéticos, bien
+  rotulados como tales**, y presentación en inglés. **Choca con lo decidido el 27/11** (sin Pi 5
+  ni Hailo, plazo ~19/02/2027): su plan termina 3 meses después del plazo y a esa fecha no
+  tendría ningún dato medido (el plate solving empieza en febrero). Pendiente que Nashla le
+  pregunte dos cosas: si el plazo de titulación puede ir hasta mayo, y si la Pi 5 y los NEMA 17
+  son suyos y se los presta. Propuesta intermedia: su Pi 5 con la montura y la Sony de Nashla.
