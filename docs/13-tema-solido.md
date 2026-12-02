@@ -9,6 +9,10 @@ con el Tamron 17-70**— y cuyo objetivo sean **los cuerpos celestes**, no solo 
 > da el error de apuntado exacto en cualquier punto del cielo, sin Luna y sin telescopio. Con
 > esos datos se compara el modelo clásico con el corrector aprendido, y la Pi con la nube.
 
+> ⚠️ **Reemplazado el 02/12/2026 por [`16`](16-enfoque-B-holgura-y-error-periodico.md)** (enfoque B,
+> acordado con el Ing. Ricaurte). Se conservan el plate solving con la Sony y el corrector sobre el
+> residuo; cambian la placa (Pi 5 con Hailo-8L), la reductora y la pregunta.
+
 ---
 
 ## 1. Por qué hay que cambiar: el resultado actual solo vale sobre el arco

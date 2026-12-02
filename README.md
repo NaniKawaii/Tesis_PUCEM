@@ -1,4 +1,4 @@
-# Tesis PUCEM · Sistema de posicionamiento telescópico con IA y control web
+# Tesis PUCEM · Apuntado de precisión en el borde: corrección aprendida de errores mecánicos en una montura de bajo costo
 **Autora:** Nashla Carolina Tuma Zambrano · Ingeniería de Software, PUCE Sede Manabí
 **Tutor:** Ing. Alex Ricaurte (desde el 17/11/2026; antes, Ing. Diego Paul Corrales Vargas, Mg.)
 **Modalidad:** publicación de un artículo científico (revista *Esprint Investigación*).
@@ -17,9 +17,10 @@
 | [`docs/10-revision-propuesta-edge-ai.md`](docs/10-revision-propuesta-edge-ai.md) | **Revisión de la propuesta Edge-AI del tutor**: por qué es otro proyecto, qué costaría cambiarse y las cinco ideas que sí conviene adoptar |
 | [`docs/11-tu-articulo-en-una-pagina.md`](docs/11-tu-articulo-en-una-pagina.md) | Resumen del 16/11 (**reemplazado en parte por `docs/13`**): el aporte, el título, la pregunta, las hipótesis, la cámara, el cronograma desde hoy y lo único que toca esta semana |
 | [`docs/12-propuesta-para-el-tutor.md`](docs/12-propuesta-para-el-tutor.md) | **Documento formal para el tutor** (Ing. Alex Ricaurte): estado del trabajo, propuesta de enfoque y seis preguntas concretas para que responda |
-| [`docs/13-tema-solido.md`](docs/13-tema-solido.md) | ⭐ **El tema nuevo (19/11)**: cuerpos celestes con plate solving y la Sony, por qué el diseño de la Luna no sirve fuera del arco, y la respuesta para el Ing. Ricaurte (qué me gusta, qué no, qué cambio) |
+| [`docs/13-tema-solido.md`](docs/13-tema-solido.md) | Tema del 19/11 (**reemplazado por `docs/16`**): cuerpos celestes con plate solving y la Sony, por qué el diseño de la Luna no sirve fuera del arco, y la respuesta para el Ing. Ricaurte (qué me gusta, qué no, qué cambio) |
 | [`docs/14-respuesta-ricaurte-titulo-y-hardware.md`](docs/14-respuesta-ricaurte-titulo-y-hardware.md) | Título con tecnologías (Edge-AI, CPU embebida, nube) y revisión del `hardware.zip` del Ing. Ricaurte, con el mensaje listo para enviarle |
-| [`docs/15-pruebas-de-esta-semana.md`](docs/15-pruebas-de-esta-semana.md) | ⭐ **Qué hacer ahora (26/11)**: fotos del cielo con la Sony, ASTAP en la Pi y disparar la Sony desde la Pi; ninguna necesita la montura |
+| [`docs/15-pruebas-de-esta-semana.md`](docs/15-pruebas-de-esta-semana.md) | Pruebas sin montura (26/11; **siguen valiendo con la Pi 5**): fotos del cielo con la Sony, ASTAP en la Pi y disparar la Sony desde la Pi; ninguna necesita la montura |
+| [`docs/16-enfoque-B-holgura-y-error-periodico.md`](docs/16-enfoque-B-holgura-y-error-periodico.md) | ⭐⭐ **ENFOQUE VIGENTE (02/12)**: corrección aprendida de holgura y error periódico con reductora, Pi 5 + Hailo-8L, lista de compras, cronograma de diciembre a mayo, decisiones abiertas y riesgos |
 | [`MEMORIA.md`](MEMORIA.md) | **Decisiones vigentes** del artículo, con su historial fechado |
 | [`articulo/`](articulo/LEEME.md) | **Artículo científico v2** en Word con el formato de la revista Esprint |
 | [`circuito/`](circuito/LEEME.md) | **Esquema de conexiones**, tabla pin por pin, configuración de los TB6600, prueba de banco paso a paso y **plano de cableado dentro de la caja** |

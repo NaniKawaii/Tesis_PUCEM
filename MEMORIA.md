@@ -10,7 +10,101 @@ final. Cada conversación que cambie algo relevante actualiza este archivo.
 > ⚠️ Este archivo nació en la rama `claude/project-thread-zcrk5b` (PR #1, sin fusionar) y se
 > trae aquí actualizado. **Fusionar ese PR o cerrarlo** para que no queden dos versiones.
 
-## Versión vigente (2026-11-06, tarde)
+## Versión vigente (2026-12-02): enfoque B, holgura y error periódico
+
+Acordado con el Ing. Ricaurte en la reunión del **01/12/2026**. Documento completo, compras y
+cronograma: **[`docs/16-enfoque-B-holgura-y-error-periodico.md`](docs/16-enfoque-B-holgura-y-error-periodico.md)**.
+
+**Qué es:** un artículo científico; es la modalidad del **proyecto final de titulación** de
+Nashla ("tesis" = este artículo).
+Autora: Nashla Carolina Tuma Zambrano, Ingeniería de Software, PUCE Sede Manabí.
+Tutor y coautor: Ing. Alex Fernando Ricaurte Segovia (desde el 17/11/2026). Tutor anterior: Ing.
+Diego Paul Corrales Vargas, Mg.
+**Plazo:** el plan nuevo va de **diciembre de 2026 a mayo de 2027** (2 meses de construcción, 1
+de puesta a punto, 2 de campaña, 1 de escritura). El plazo anterior era ~19/02/2027: **confirmar
+con la universidad** que se extiende.
+**Se califica con la rúbrica del lector** (`docs/07`): el 57 % de la nota exige datos medidos.
+
+**Título:** *Apuntado de precisión en el borde: corrección aprendida de errores mecánicos en una
+montura astrofotográfica de bajo costo.*
+
+**Pregunta:** ¿puede un modelo de apuntado informado por la física, con corrección aprendida del
+error residual y entrenado con pocos puntos de calibración, llevar una montura de bajo costo con
+reductora y cámara mirrorless a ≤ 10 arcmin, y cómo cambia el resultado cuando la percepción
+corre en CPU, en un NPU de borde o en la nube?
+
+**Idea central:** la IA ya no reconoce estrellas: **modela el error mecánico** (holgura y error
+periódico de una **caja reductora**) a partir de los residuales del plate solving y del AS5600
+en el eje de salida.
+
+**Hipótesis:**
+- **H1:** físico + residual aprendido reduce el RMS ≥ 50 % frente al paramétrico solo, con ≤ 30
+  puntos de calibración.
+- **H2:** la compensación lleva la montura a ≤ 10 arcmin, como una GoTo comercial.
+- **H3:** percepción en Hailo-8L ≥ 5× menos latencia que en CPU, sin empeorar el error.
+- **H4:** la nube iguala la latencia del borde, pero pierde en energía y disponibilidad.
+
+**Diseño:** 3 sustratos (CPU, Hailo-8L, nube) × compensación (sin/con) × 3 niveles de cielo ×
+15 episodios = **270 episodios**. Líneas base: modelo paramétrico solo y una GoTo comercial.
+ANOVA de dos vías con Tukey o modelo mixto, **preinscrito**.
+
+**Instrumento:** NEMA 23 + TB6600 a **1/32** con **reductora**, **Raspberry Pi 5 + Hailo-8L**,
+Sony ZV-E10 II por **UVC a 1080p**, AS5600 en el eje de salida (holgura y error periódico),
+GY-91, GPS.
+
+### Lo que se conserva del trabajo anterior
+
+- `telescopio/astrometria.py` (ASTAP, coordenadas, refracción, error): es la percepción en CPU.
+- `telescopio/aprendizaje.py`: el modelo clásico es el "modelo informado por la física" y el
+  corrector sobre el residuo es el "residual aprendido". Validación dejando una noche fuera.
+- `telescopio/simulador.py`: hay que agregarle **holgura y error periódico**.
+- La montura y la caja de control se **rediseñan** para las reductoras.
+- La Introducción de `articulo/articulo_v3.docx` hay que **reescribirla** para el título nuevo.
+
+### Pendientes abiertos (cerrar con el Ing. Ricaurte)
+
+1. Plazo hasta mayo de 2027 confirmado con la universidad.
+2. Pi 5: ¿préstamo del ingeniero? Hailo-8L: ¿quién lo compra?
+3. Reductora: relación, holgura, y si reemplaza o se suma a las correas GT2.
+4. Montura GoTo comercial para la línea base: cuál y de quién.
+5. Definición de los "tres niveles de cielo".
+6. La lente: ¿sirve la que tiene Nashla (parecida al 17-70)?
+7. PC x86 para compilar el modelo del Hailo.
+8. **Riesgo 1:** que el video UVC (exposición corta) muestre suficientes estrellas para resolver.
+   Probarlo la primera semana; si no, foto fija por USB para medir.
+9. Verificar las referencias nuevas (Changchun 2026, la tesis de Brno 2026, APEX/MLTPC 2024).
+
+## Hardware vigente
+
+| Parte | Qué | Estado |
+|---|---|---|
+| Motores y drivers | 2 NEMA 23 (eje de 8 mm) + 2 TB6600, a **1/32** | Comprados |
+| Reductoras | 2 cajas planetarias para NEMA 23 | **Por comprar** (relación por decidir) |
+| Control | **Raspberry Pi 5 (8 GB) + Hailo-8L AI HAT+** | Pi 5: del ingeniero (confirmar) · Hailo: por comprar |
+| Cámara | Sony ZV-E10 II + lente de Nashla, por UVC | Comprada |
+| Sensores | GPS NEO-6M, GY-91, **2 ×** AS5600 en los ejes de salida | 1 AS5600 comprado, falta el segundo |
+| Energía | **Fuente de 24 V** para los TB6600; 5,1 V / 5 A para la Pi 5; INA219 | Por comprar |
+| Montura | Rediseño para las reductoras | **Por rediseñar** |
+| Respaldo | Raspberry Pi 4 (2 GB) | Comprada |
+
+## Documentos de referencia
+
+- **Enfoque vigente: [`docs/16`](docs/16-enfoque-B-holgura-y-error-periodico.md)**
+- Rúbrica del lector: [`docs/07-rubrica-lector.md`](docs/07-rubrica-lector.md)
+- Repositorio del ingeniero (revisión del 27/11): en el chat del 28/11; su lista de materiales
+  está resumida en `docs/14` y `docs/16`.
+- Carpeta de Drive del prototipo ("Documentos del prototipo"): `1d7qDmtDRzI8jfuuY-uAzdwhhF4mIsLfk`
+
+## Enfoques anteriores (superados)
+
+<details>
+<summary>Enfoque del 06/11 al 27/11 (preentrenamiento en simulación, luego plate solving con la Sony y CPU frente a nube)</summary>
+
+Del 19/11 al 01/12 el enfoque vigente fue el de [`docs/13`](docs/13-tema-solido.md): plate
+solving con la Sony, CPU de la Pi 4 frente a nube, y corrector aprendido. Lo que sigue es el
+enfoque anterior a ese, tal como estaba escrito.
+
+### Versión vigente (2026-11-06, tarde)
 
 **Qué es:** un artículo científico para la revista *Esprint Investigación*. Es la modalidad del
 **proyecto final de titulación** de Nashla; cuando ella dice "tesis" se refiere a esto, no a un
@@ -65,7 +159,7 @@ el campo núcleo "telescopio + error de apuntado + ML" tiene **12 documentos en 
 ninguno en monturas de bajo costo; el cruce "sim-to-real + apuntado" devuelve **3 documentos,
 ninguno pertinente**. Números y cadenas en `docs/08`, §1.
 
-### Descartado (va a trabajo futuro)
+#### Descartado (va a trabajo futuro)
 
 | Se quita | Razón |
 |---|---|
@@ -75,7 +169,7 @@ ninguno pertinente**. Números y cadenas en `docs/08`, §1.
 | Estudio de usabilidad con 20 participantes y SUS | La rúbrica no tiene ningún ítem de usabilidad |
 | Tercera forma de entrenar | Quedan dos |
 
-### Pendientes abiertos
+#### Pendientes abiertos
 
 1. **Confirmar el recorte con el tutor.** Quitar el estudio de usabilidad cambia un objetivo del
    plan aprobado, y el cambio de título puede necesitar trámite. **Es lo primero.**
@@ -94,7 +188,7 @@ ninguno pertinente**. Números y cadenas en `docs/08`, §1.
 
 > No escribir código nuevo sin el OK de Nashla.
 
-## Hardware vigente
+### Hardware vigente
 
 | Parte | Qué | Estado |
 |---|---|---|
@@ -110,7 +204,7 @@ ninguno pertinente**. Números y cadenas en `docs/08`, §1.
 - Pico/Arduino para los pulsos: solo si la prueba de banco muestra tirones.
 - La pantalla TFT de 5″, el BMS 2S y el indicador 2S no hacen falta.
 
-## Cómo no depender del clima
+### Cómo no depender del clima
 
 La Luna se ve **de día** buena parte del mes (tardes cerca del primer cuarto, mañanas cerca del
 último), y es brillante de sobra para detectarla contra el cielo azul. Las sesiones diurnas son
@@ -118,13 +212,16 @@ datos válidos de E1, E3 y E4, porque el error de la montura es el mismo apunte 
 Incluirlas desde el principio, no como parche: en Portoviejo las noches despejadas son un riesgo
 real entre enero y abril.
 
-## Documentos de referencia
+### Documentos de referencia
 
 - Rúbrica del lector y mapeo ítem por ítem: [`docs/07-rubrica-lector.md`](docs/07-rubrica-lector.md)
 - **Diseño definitivo: [`docs/08-diseno-definitivo.md`](docs/08-diseno-definitivo.md)**
 - Diseño de investigación anterior (alcance de 3 módulos, **superado**): https://claude.ai/artifact/4XbEmnoXNMFJLUJhT8dVS1
 - Bibliografía Scopus (24 referencias + cadenas de búsqueda): https://claude.ai/artifact/FEWEZ6H28HfpPHiWjPHY2t
 - Carpeta de Drive de la tesis (Artículo v1, v2, v2.1): https://drive.google.com/drive/folders/1K1phWblEYKiIeQ4W515I4zOXwpfBdLNP
+
+
+</details>
 
 ## Historial
 
@@ -381,3 +478,16 @@ real entre enero y abril.
   tendría ningún dato medido (el plate solving empieza en febrero). Pendiente que Nashla le
   pregunte dos cosas: si el plazo de titulación puede ir hasta mayo, y si la Pi 5 y los NEMA 17
   son suyos y se los presta. Propuesta intermedia: su Pi 5 con la montura y la Sony de Nashla.
+
+- **2026-12-02 · CAMBIO DE ENFOQUE: enfoque B.** Nashla se reunió con el Ing. Ricaurte el 01/12 y
+  acordaron el enfoque B: *corrección aprendida de holgura y error periódico en una montura
+  económica con reductora*. Título: *Apuntado de precisión en el borde: corrección aprendida de
+  errores mecánicos en una montura astrofotográfica de bajo costo*. Se usa **Raspberry Pi 5 con
+  Hailo-8L** (ya no la Pi 4), la Sony por UVC, AS5600 en el eje de salida, TB6600 a 1/32,
+  reductora y fuente de 24 V. 270 episodios (3 sustratos × con/sin compensación × 3 niveles de
+  cielo × 15). Plan de 6 meses, de diciembre a mayo. Se escribe `docs/16` (enfoque, lo que se
+  conserva, compras, cronograma, decisiones abiertas y riesgos), se reescribe la sección vigente
+  de esta memoria y el enfoque anterior queda archivado arriba. El documento original de la
+  propuesta no apareció en el repositorio ni en Drive: se trabajó con el texto que Nashla pegó
+  en el chat. Riesgo nuevo, el 1: el video UVC tiene exposiciones cortas y puede no mostrar
+  estrellas suficientes para resolver.

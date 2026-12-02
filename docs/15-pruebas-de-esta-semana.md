@@ -3,6 +3,10 @@
 Escrito el **26/11/2026**. Son las semanas 1–2 del cronograma de [`13`](13-tema-solido.md) §5.
 **Nada de esto necesita la montura**, así que se puede hacer mientras llegan las piezas.
 
+> **Actualizado el 02/12/2026:** con el enfoque B ([`16`](16-enfoque-B-holgura-y-error-periodico.md))
+> estas pruebas siguen valiendo, pero en la **Raspberry Pi 5**. Se suma una prueba: el **video de la
+> Sony por USB (UVC)** de noche, para ver si muestra estrellas suficientes (riesgo 1 de `docs/16`).
+
 ---
 
 ## Lo que ya está hecho (de mi lado)
